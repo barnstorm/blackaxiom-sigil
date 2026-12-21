@@ -1,0 +1,30 @@
+n=1000 bytes=150999 load_after_write_us=12818 edges=633 effective=533 index_bytes=42808
+enumerate_and_parse_us=5
+mean_ns/32 rows fixed list sigil=74 set=83 scan=417 rejected_inspected=500
+n=100000 bytes=14996499 load_after_write_us=449508 edges=60033 effective=50033 index_bytes=4262904
+enumerate_and_parse_us=4383
+mean_ns/32 rows fixed list sigil=80 set=88 scan=31074 rejected_inspected=50000
+n=1000 bytes=150999 load_after_write_us=14373 edges=633 effective=533 index_bytes=42808
+enumerate_and_parse_us=5
+mean_ns/32 rows fixed list sigil=80 set=65 scan=463 rejected_inspected=500
+n=100000 bytes=14996499 load_after_write_us=504793 edges=60033 effective=50033 index_bytes=4262904
+enumerate_and_parse_us=4029
+mean_ns/32 rows fixed list sigil=66 set=59 scan=39990 rejected_inspected=50000
+n=1000 bytes=150999 load_after_write_us=17294 edges=633 effective=533 index_bytes=42808
+enumerate_and_parse_us=5
+mean_ns/32 rows fixed list sigil=100 set=53 scan=504 rejected_inspected=500
+n=100000 bytes=14996499 load_after_write_us=491064 edges=60033 effective=50033 index_bytes=4262904
+enumerate_and_parse_us=2998
+mean_ns/32 rows fixed list sigil=52 set=35 scan=34795 rejected_inspected=50000
+n=1000 bytes=150999 load_after_write_us=14488 edges=633 effective=533 index_bytes=42808
+enumerate_and_parse_us=6
+mean_ns/32 rows fixed list sigil=68 set=49 scan=306 rejected_inspected=500
+n=100000 bytes=14996499 load_after_write_us=454381 edges=60033 effective=50033 index_bytes=4262904
+enumerate_and_parse_us=3398
+mean_ns/32 rows fixed list sigil=66 set=69 scan=35192 rejected_inspected=50000
+n=1000 bytes=150999 load_after_write_us=14819 edges=633 effective=533 index_bytes=42808
+enumerate_and_parse_us=2
+mean_ns/32 rows fixed list sigil=65 set=35 scan=244 rejected_inspected=500
+n=100000 bytes=14996499 load_after_write_us=419531 edges=60033 effective=50033 index_bytes=4262904
+enumerate_and_parse_us=2993
+mean_ns/32 rows fixed list sigil=51 set=36 scan=29104 rejected_inspected=50000

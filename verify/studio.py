@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--scribe", type=Path, required=True)
 parser.add_argument("--sigil", type=Path, required=True)
 parser.add_argument("--capture", type=Path)
+parser.add_argument("--cycles",type=int,default=0,help="number of timed undo/redo pairs")
 args = parser.parse_args()
 with tempfile.TemporaryDirectory(prefix="sigil-studio-") as tmp:
     work = Path(tmp) / "project"
@@ -36,6 +37,29 @@ with tempfile.TemporaryDirectory(prefix="sigil-studio-") as tmp:
                 box.press("Tab")
             def has(n):
                 expect(page.locator("#drawer")).to_contain_text(f"{n} association")
+            def timed(label, count):
+                # Timestamp the actual click and wait for the matching drawer
+                # AND two animation frames, including the server round trip.
+                page.evaluate("""count => {
+                  const done = () => document.querySelector('#drawer')?.innerText
+                    .includes(count + ' association');
+                  if (done()) throw Error('stale timing precondition');
+                  window.drawMs = null;
+                  document.addEventListener('click', () => {
+                    const start = performance.now();
+                    let frames = 0;
+                    function check() {
+                      frames = done() ? frames + 1 : 0;
+                      if (frames >= 2) window.drawMs = performance.now() - start;
+                      else requestAnimationFrame(check);
+                    }
+                    requestAnimationFrame(check);
+                  }, {capture:true, once:true});
+                }""", count)
+                press(label)
+                page.wait_for_function("window.drawMs !== null")
+                has(count)
+                return page.evaluate("window.drawMs")
             try:
                 press("Catalog")
                 enter("mark","coast:net_repair")
@@ -51,6 +75,12 @@ with tempfile.TemporaryDirectory(prefix="sigil-studio-") as tmp:
                 has(0)
                 press("Redo")
                 has(1)
+                if args.cycles:
+                    samples = { "Undo": [], "Redo": [] }
+                    for _ in range(args.cycles):
+                        for op, count in [("Undo",0),("Redo",1)]:
+                            samples[op].append(timed(op,count))
+                    print("STUDIO_DRAW_MS",json.dumps(samples))
                 page.reload()
                 press("Catalog")
                 has(1)

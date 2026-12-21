@@ -1,0 +1,60 @@
+100000 rows, 108000229 bytes, skew false, load 1.4102901s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=500 allocations=0 ops/s=7833921
+find: ns p50=100 p95=100 p99=100 worst=9200 allocations=0 ops/s=8208159
+intersection inspected=80 matches=30
+select: ns p50=7800 p95=13200 p99=20800 worst=444100 allocations=980000 ops/s=120235
+write 100: ns p50=281600 p95=385100 p99=495400 worst=849800 allocations=610521 ops/s=3528
+100000 rows, 107855814 bytes, skew true, load 1.3046084s, index bytes 14421632
+labels: ns p50=100 p95=200 p99=200 worst=15600 allocations=0 ops/s=5780013
+find: ns p50=100 p95=200 p99=200 worst=2300 allocations=0 ops/s=7010656
+intersection inspected=75 matches=25
+select: ns p50=5000 p95=9300 p99=11500 worst=142500 allocations=830000 ops/s=160898
+write 100: ns p50=191900 p95=340700 p99=417300 worst=701600 allocations=610521 ops/s=4448
+100000 rows, 108000229 bytes, skew false, load 1.44026s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=15500 allocations=0 ops/s=7954184
+find: ns p50=100 p95=200 p99=300 worst=5700 allocations=0 ops/s=6033547
+intersection inspected=80 matches=30
+select: ns p50=5800 p95=11700 p99=15100 worst=142500 allocations=980000 ops/s=130824
+write 100: ns p50=202600 p95=325200 p99=437800 worst=651900 allocations=610521 ops/s=4426
+100000 rows, 107855814 bytes, skew true, load 1.2539852s, index bytes 14421632
+labels: ns p50=100 p95=200 p99=400 worst=60700 allocations=0 ops/s=5736576
+find: ns p50=100 p95=200 p99=300 worst=243400 allocations=0 ops/s=5350741
+intersection inspected=75 matches=25
+select: ns p50=8900 p95=11800 p99=19600 worst=81200 allocations=830000 ops/s=114830
+write 100: ns p50=216000 p95=408800 p99=702000 worst=869100 allocations=610521 ops/s=4019
+100000 rows, 108000229 bytes, skew false, load 1.3673868s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=13300 allocations=0 ops/s=5420054
+find: ns p50=100 p95=200 p99=200 worst=64200 allocations=0 ops/s=5647165
+intersection inspected=80 matches=30
+select: ns p50=10200 p95=13400 p99=20300 worst=143600 allocations=980000 ops/s=105172
+write 100: ns p50=261500 p95=352000 p99=777200 worst=1037900 allocations=610521 ops/s=3762
+100000 rows, 107855814 bytes, skew true, load 1.1755245s, index bytes 14421632
+labels: ns p50=100 p95=100 p99=100 worst=1000 allocations=0 ops/s=8830022
+find: ns p50=100 p95=200 p99=200 worst=15100 allocations=0 ops/s=7382253
+intersection inspected=75 matches=25
+select: ns p50=4800 p95=9800 p99=13300 worst=89400 allocations=830000 ops/s=166957
+write 100: ns p50=206200 p95=322100 p99=392900 worst=763900 allocations=610521 ops/s=4355
+100000 rows, 108000229 bytes, skew false, load 1.1111461s, index bytes 14160000
+labels: ns p50=100 p95=100 p99=200 worst=8300 allocations=0 ops/s=8816010
+find: ns p50=100 p95=300 p99=300 worst=52900 allocations=0 ops/s=4506534
+intersection inspected=80 matches=30
+select: ns p50=5600 p95=10800 p99=13200 worst=66300 allocations=980000 ops/s=144116
+write 100: ns p50=169100 p95=274500 p99=326400 worst=786500 allocations=610521 ops/s=5340
+100000 rows, 107855814 bytes, skew true, load 1.1927792s, index bytes 14421632
+labels: ns p50=100 p95=200 p99=200 worst=10000 allocations=0 ops/s=5565450
+find: ns p50=100 p95=200 p99=200 worst=6300 allocations=0 ops/s=6371050
+intersection inspected=75 matches=25
+select: ns p50=5100 p95=9600 p99=12700 worst=115200 allocations=830000 ops/s=149591
+write 100: ns p50=191400 p95=293200 p99=361200 worst=963700 allocations=610521 ops/s=4581
+100000 rows, 108000229 bytes, skew false, load 1.1627039s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=25600 allocations=0 ops/s=6055101
+find: ns p50=100 p95=200 p99=200 worst=14200 allocations=0 ops/s=7129108
+intersection inspected=80 matches=30
+select: ns p50=9600 p95=13200 p99=20300 worst=361500 allocations=980000 ops/s=106511
+write 100: ns p50=201600 p95=343200 p99=487300 worst=830800 allocations=610521 ops/s=4415
+100000 rows, 107855814 bytes, skew true, load 1.2877639s, index bytes 14421632
+labels: ns p50=100 p95=100 p99=100 worst=8800 allocations=0 ops/s=8737440
+find: ns p50=100 p95=100 p99=200 worst=6400 allocations=0 ops/s=8371704
+intersection inspected=75 matches=25
+select: ns p50=4900 p95=9700 p99=11800 worst=62500 allocations=830000 ops/s=162941
+write 100: ns p50=268900 p95=359600 p99=515400 worst=1190600 allocations=610521 ops/s=3830

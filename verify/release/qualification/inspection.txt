@@ -1,0 +1,4 @@
+100k registrations, sparse, 10k single edits to inspector, two pinned reader threads: p50 2700 ns p95 3600 ns p99 4700 ns worst 838400 ns
+snapshot after gap 10.2811ms revision 10000
+checkpoint encode + durable flush 8706974 bytes 285.0985ms
+read + integrity + restore 507.4925ms

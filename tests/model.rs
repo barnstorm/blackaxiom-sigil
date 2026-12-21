@@ -162,3 +162,108 @@ fn concurrent_writers_at_one_revision_have_one_winner() {
     assert_eq!(won, 1);
     assert_eq!(shared.lock().unwrap().changes(0).unwrap().len(), 1);
 }
+
+#[test]
+fn bulk_merge_matches_reference_model_and_retains_other_scopes() {
+    let mut e = Editor::new(Catalog::parse(COAST).unwrap(), 40);
+    let scope = "coast:scene";
+    let row = |i: usize| RecordRef::new("port", "placement", format!("r{i:04}")).unwrap();
+    let symbol = oak();
+    let original = e.catalog().find(symbol.0, &symbol.1).unwrap();
+    let mut changes = vec![];
+    for i in (0..4096).rev() {
+        changes.push(Edit::Register(row(i)));
+        if i % 2 == 0 {
+            changes.push(Edit::Attach(row(i), symbol.clone()));
+        }
+    }
+    e.writer(scope)
+        .unwrap()
+        .submit(&batch(scope, 0, changes))
+        .unwrap();
+    let other = "coast:other";
+    e.writer(other)
+        .unwrap()
+        .submit(&batch(other, 1, vec![Edit::Attach(row(0), symbol.clone())]))
+        .unwrap();
+    let changes = (0..4096)
+        .map(|i| {
+            if i % 2 == 0 {
+                Edit::Detach(row(i), symbol.clone())
+            } else {
+                Edit::Attach(row(i), symbol.clone())
+            }
+        })
+        .collect();
+    let tx = batch(scope, 2, changes);
+    let ack = e.writer(scope).unwrap().submit(&tx).unwrap();
+    assert_eq!(ack.changed, 4096);
+    assert_eq!(e.writer(scope).unwrap().submit(&tx).unwrap(), ack);
+    let mut expected = original;
+    expected.extend((0..4096).filter(|i| *i == 0 || i % 2 == 1).map(row));
+    expected.sort();
+    assert_eq!(e.catalog().find(symbol.0, &symbol.1).unwrap(), expected);
+    assert_eq!(e.catalog().labels(&row(0)).unwrap(), vec![symbol.clone()]);
+    let restored = Editor::restore(&e.checkpoint(), 40).unwrap();
+    assert_eq!(
+        restored.catalog().find(symbol.0, &symbol.1).unwrap(),
+        expected
+    );
+}
+
+#[test]
+fn changed_owner_cannot_silently_retire_live_rows() {
+    let c = Catalog::parse(COAST).unwrap();
+    let other = Catalog::parse(&COAST.replace("coast:scene", "coast:replacement")).unwrap();
+    assert!(
+        matches!(c.preview(&other,"coast:scene",0),Err(e) if e.code==nexus::ErrorCode::DuplicateConflict)
+    );
+    assert!(
+        matches!(c.preview(&other,"coast:replacement",0),Err(e) if e.code==nexus::ErrorCode::DuplicateConflict)
+    );
+}
+
+#[test]
+fn reimport_compares_scope_names_across_different_internal_order() {
+    let c = Catalog::parse(COAST).unwrap();
+    let mut raw: serde_json::Value = serde_json::from_str(COAST).unwrap();
+    raw["references"].as_array_mut().unwrap().reverse();
+    raw["associations"].as_array_mut().unwrap().reverse();
+    let reordered = Catalog::parse(&raw.to_string()).unwrap();
+    let p = c.preview(&reordered, "coast:assets", 7).unwrap();
+    assert!(p.batch.edits.is_empty());
+    assert_eq!(p.digest, c.preview(&c, "coast:assets", 7).unwrap().digest);
+}
+
+#[test]
+fn malformed_receipts_fail_even_with_matching_body_checksum() {
+    use nexus::json;
+    let mut e = Editor::new(Catalog::parse(COAST).unwrap(), 16);
+    let scope = "coast:scene";
+    e.writer(scope)
+        .unwrap()
+        .submit(&batch(
+            scope,
+            0,
+            vec![Edit::Register(
+                RecordRef::new("port", "placement", "p3").unwrap(),
+            )],
+        ))
+        .unwrap();
+    for (field, value) in [
+        ("changed", serde_json::json!(100001)),
+        ("revision", serde_json::json!(0)),
+        ("operation_id", serde_json::json!("")),
+        ("hash", serde_json::json!("bad")),
+        ("extra", serde_json::json!(0)),
+    ] {
+        let mut state: serde_json::Value =
+            serde_json::from_str(&json::encode(&e.checkpoint())).unwrap();
+        state["body"]["receipts"][0][field] = value;
+        state["hash"] = json::hash(&json::parse(&state["body"].to_string()).unwrap()).into();
+        assert!(
+            Editor::restore(&json::parse(&state.to_string()).unwrap(), 16).is_err(),
+            "{field}"
+        );
+    }
+}

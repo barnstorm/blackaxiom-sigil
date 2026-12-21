@@ -26,6 +26,11 @@ def read(root):
     catalog = load(generation + "/catalog.json")
     if digest(manifest) != head["manifest_hash"] or digest(catalog) != generation:
         raise ValueError("hash mismatch")
+    symbols = load(generation + "/symbols.json")
+    if (manifest["content_hash"] != generation or
+            manifest["definitions"] != {"catalog.json": generation, "symbols.json": digest(symbols)} or
+            manifest["pack_id"] != catalog["package_id"] or manifest["version"] != catalog["version"]):
+        raise ValueError("catalog or vocabulary differs from manifest")
     if catalog["format"] != "blackaxiom.sigil" or catalog["format_version"] != 1:
         raise ValueError("unsupported catalog")
     if catalog.get("private_scopes") or any(r.get("retired") for r in catalog["references"]):

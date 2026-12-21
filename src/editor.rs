@@ -1,6 +1,7 @@
 use super::*;
 use std::collections::VecDeque;
 use Edit::*;
+pub(crate) const MAX_EDITS: usize = 100_000;
 /// Local trusted editor. Issue only a bound writer to a source.
 pub struct Editor {
     catalog: Catalog,
@@ -56,7 +57,11 @@ pub fn batch_value(b: &Batch) -> Value {
 pub fn parse_batch(v: &Value) -> Result<Batch> {
     check(v, &["scope", "operation_id", "expected_revision", "edits"])?;
     let mut edits = vec![];
-    for e in list(v, "edits")? {
+    let input = list(v, "edits")?;
+    if input.len() > MAX_EDITS {
+        return Err(limit());
+    }
+    for e in input {
         let t = req(e, "reference")?;
         check(t, &["instance_id", "namespace", "local_id"])?;
         let r = reference(t)?;
@@ -112,7 +117,7 @@ impl Editor {
         if b.operation_id.is_empty()
             || b.operation_id.len() > 512
             || b.expected_revision >= i64::MAX as u64
-            || b.edits.len() > 100_000
+            || b.edits.len() > MAX_EDITS
         {
             return Err(limit());
         }
@@ -236,6 +241,11 @@ impl Editor {
             return Err(limit());
         }
         c.contributions = contributions;
+        // Dense imports may change thousands of rows in a popular list.
+        // Collect their ordered changes and merge once instead of repeatedly
+        // shifting the same tail. Small interactive edits stay in place.
+        let bulk = staged.len() >= 1024;
+        let mut deferred = HashMap::<u32, Vec<(u32, bool)>>::new();
         let mut changed = 0;
         for (k, (existing, new)) in staged {
             let id = existing.unwrap_or_else(|| c.insert_ref(k.clone(), owner, false));
@@ -286,15 +296,51 @@ impl Editor {
                 }
                 let yes = y == s;
                 let p = &mut c.postings[s as usize];
-                let i = p.partition_point(|i| c.refs[*i as usize].key < new.key);
-                if yes {
-                    p.insert(i, id)
+                if bulk && p.len() >= 1024 {
+                    deferred.entry(s).or_default().push((id, yes));
                 } else {
-                    p.remove(i);
+                    let i = p.partition_point(|i| c.refs[*i as usize].key < new.key);
+                    if yes {
+                        p.insert(i, id)
+                    } else {
+                        p.remove(i);
+                    }
                 }
                 notify(Some(c.keys[s as usize].clone()), yes)
             }
             c.refs[id as usize] = new;
+        }
+        for (s, changes) in deferred {
+            let list = &mut c.postings[s as usize];
+            // For sparse updates, avoid a full rebuild of an unrelated long list.
+            let refs = &c.refs;
+            if changes.len() < 128 {
+                for (id, add) in changes {
+                    let i = list.partition_point(|i| refs[*i as usize].key < refs[id as usize].key);
+                    if add {
+                        list.insert(i, id);
+                    } else {
+                        list.remove(i);
+                    }
+                }
+                continue;
+            }
+            let added = changes.iter().filter(|(_, add)| *add).count();
+            let mut merged = Vec::with_capacity(list.len() + 2 * added - changes.len());
+            let mut rest = list.as_slice();
+            for (id, add) in changes {
+                let split = rest.partition_point(|i| refs[*i as usize].key < refs[id as usize].key);
+                merged.extend_from_slice(&rest[..split]);
+                rest = &rest[split..];
+                if add {
+                    merged.push(id);
+                } else {
+                    debug_assert_eq!(rest.first(), Some(&id));
+                    rest = &rest[1..];
+                }
+            }
+            merged.extend_from_slice(rest);
+            *list = merged;
         }
         if changed > 0 {
             c.intern_scope(&b.scope);
@@ -368,7 +414,9 @@ impl Editor {
         ])
     }
     pub fn restore(v: &Value, retention: usize) -> Result<Self> {
+        check(v, &["format", "hash", "body"])?;
         let body = req(v, "body")?;
+        check(body, &["catalog", "receipts", "revision"])?;
         if req_str(v, "format")? != "sigil.checkpoint.1" || req_str(v, "hash")? != json::hash(body)
         {
             return Err(invalid("checkpoint integrity"));
@@ -378,7 +426,22 @@ impl Editor {
             .try_into()
             .map_err(|_| invalid("revision"))?;
         ed.floor = ed.rev;
-        for r in list(body, "receipts")? {
+        let receipts = list(body, "receipts")?;
+        if receipts.len() > 1_000_000 {
+            return Err(limit());
+        }
+        let mut changes = std::collections::HashSet::new();
+        for r in receipts {
+            check(r, &["scope", "operation_id", "hash", "changed", "revision"])?;
+            let id = req_str(r, "operation_id")?;
+            let hash = req_str(r, "hash")?;
+            if id.is_empty()
+                || id.len() > 512
+                || hash.len() != 64
+                || !hash.bytes().all(|b| b.is_ascii_hexdigit())
+            {
+                return Err(invalid("invalid receipt identity or digest"));
+            }
             let a = Applied {
                 changed: req_int(r, "changed")?
                     .try_into()
@@ -388,13 +451,9 @@ impl Editor {
                     .map_err(|_| invalid("revision"))?,
             };
             if a.revision > ed.rev
-                || ed
-                    .receipts
-                    .insert(
-                        (scope(r)?, req_str(r, "operation_id")?),
-                        (req_str(r, "hash")?, a),
-                    )
-                    .is_some()
+                || a.changed > MAX_EDITS
+                || (a.changed != 0 && (a.revision == 0 || !changes.insert(a.revision)))
+                || ed.receipts.insert((scope(r)?, id), (hash, a)).is_some()
             {
                 return Err(invalid("receipt"));
             }

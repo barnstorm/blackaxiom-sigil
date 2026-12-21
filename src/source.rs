@@ -20,58 +20,99 @@ impl Catalog {
                 "source vocabulary or visibility changed",
             ));
         }
-        let own = |c: &Catalog| {
-            let mut regs = BTreeSet::new();
-            let mut links = BTreeSet::new();
-            for r in &c.refs {
-                if r.retired {
-                    continue;
+        // Equal pinned vocabularies have identical sorted symbol rows. Scope
+        // rows, in contrast, are interned in input order in each catalog.
+        let owner = self.scope_index.get(scope).copied();
+        let incoming = src.scope_index.get(scope).copied();
+        let mut edits = Vec::new();
+        let mut push = |edit| -> Result<()> {
+            if edits.len() >= MAX_EDITS {
+                return Err(limit());
+            }
+            edits.push(edit);
+            Ok(())
+        };
+        let mut left = self.by_ref.iter().peekable();
+        let mut right = src.by_ref.iter().peekable();
+        // Visit each identity once. Only changed associations need owned keys.
+        while left.peek().is_some() || right.peek().is_some() {
+            let key = match (left.peek(), right.peek()) {
+                (Some((a, _)), Some((b, _))) => *a.min(b),
+                (Some((a, _)), None) | (None, Some((a, _))) => *a,
+                _ => unreachable!(),
+            };
+            let prior = left
+                .next_if(|(r, _)| *r == key)
+                .map(|(_, i)| &self.refs[*i as usize]);
+            let next = right
+                .next_if(|(r, _)| *r == key)
+                .map(|(_, i)| &src.refs[*i as usize])
+                .filter(|r| !r.retired);
+            let old = prior.filter(|r| !r.retired);
+            let had = old.is_some_and(|r| Some(r.owner) == owner);
+            let has = next.is_some_and(|r| Some(r.owner) == incoming);
+            if has && !had {
+                if prior.is_some() || self.domain_owner(key).is_some_and(|o| Some(o) != owner) {
+                    return Err(err(
+                        Code::DuplicateConflict,
+                        "registration collision or retired identity",
+                    ));
                 }
-                if c.scopes[r.owner as usize] == scope {
-                    regs.insert((*r.key).clone());
-                }
+                push(Register((**key).clone()))?;
+            }
+            if had && next.is_some() && !has {
+                return Err(err(
+                    Code::DuplicateConflict,
+                    "source changed the registration owner",
+                ));
+            }
+            let retiring = had && !has;
+            if let Some(r) = old {
                 for &(s, o) in &r.edges {
-                    if c.scopes[o as usize] == scope {
-                        links.insert(((*r.key).clone(), c.keys[s as usize].clone()));
+                    if Some(o) != owner {
+                        if retiring {
+                            return Err(err(
+                                Code::PreconditionFailed,
+                                format!("repair dependent associations on {key} before retirement"),
+                            ));
+                        }
+                    } else if !incoming.is_some_and(|id| {
+                        next.is_some_and(|n| n.edges.binary_search(&(s, id)).is_ok())
+                    }) {
+                        push(Detach((**key).clone(), self.keys[s as usize].clone()))?;
                     }
                 }
             }
-            (regs, links)
-        };
-        let (old, links) = own(self);
-        let (new, next) = own(src);
-        let mut edits = vec![];
-        for k in new.difference(&old) {
-            if self.by_ref.contains_key(k) {
-                return Err(err(
-                    Code::DuplicateConflict,
-                    "registration collision or retired identity",
-                ));
+            if let Some(r) = next {
+                for &(s, o) in &r.edges {
+                    if Some(o) != incoming {
+                        continue;
+                    }
+                    if !has && old.is_none() {
+                        return Err(unknown());
+                    }
+                    if !owner.is_some_and(|id| {
+                        old.is_some_and(|n| n.edges.binary_search(&(s, id)).is_ok())
+                    }) {
+                        push(Attach((**key).clone(), self.keys[s as usize].clone()))?;
+                    }
+                }
             }
-            edits.push(Register(k.clone()));
-        }
-        for (r, s) in links.difference(&next) {
-            edits.push(Detach(r.clone(), s.clone()))
-        }
-        for (r, s) in next.difference(&links) {
-            if !new.contains(r) {
-                self.active(r)?;
+            if retiring {
+                push(Retire((**key).clone()))?;
             }
-            edits.push(Attach(r.clone(), s.clone()))
         }
-        for k in old.difference(&new) {
-            let r = &self.refs[self.active(k)? as usize];
-            if r.edges
-                .iter()
-                .any(|&(_, o)| self.scopes[o as usize] != scope)
-            {
-                return Err(err(
-                    Code::PreconditionFailed,
-                    format!("repair dependent associations on {k} before retirement"),
-                ));
+        // Keep old serialized batch order for existing preview digests and receipts.
+        fn order(e: &Edit) -> (u8, &RecordRef, Option<&Key>) {
+            match e {
+                Register(r) => (0, r, None),
+                Detach(r, s) => (1, r, Some(s)),
+                Attach(r, s) => (2, r, Some(s)),
+                Retire(r) => (3, r, None),
+                Reinstate(_) => unreachable!(),
             }
-            edits.push(Retire(k.clone()))
         }
+        edits.sort_unstable_by(|a, b| order(a).cmp(&order(b)));
         let digest = json::hash(&Value::List(vec![
             self.hash().into(),
             src.hash().into(),
