@@ -1,0 +1,150 @@
+1000 rows, 1046029 bytes, skew false, load 7.8931ms, index bytes 141600
+labels: ns p50=100 p95=100 p99=200 worst=400
+find: ns p50=100 p95=200 p99=200 worst=2900
+select: ns p50=10400 p95=14000 p99=21700 worst=233000
+write 100: ns p50=488700 p95=709300 p99=936500 worst=1469500
+1000 rows, 1046029 bytes, skew false, load 10.383ms, index bytes 141600
+labels: ns p50=100 p95=100 p99=200 worst=12700
+find: ns p50=100 p95=200 p99=200 worst=3200
+select: ns p50=7000 p95=13700 p99=21700 worst=270700
+write 100: ns p50=526900 p95=688100 p99=877900 worst=1144200
+1000 rows, 1046029 bytes, skew false, load 10.5412ms, index bytes 141600
+labels: ns p50=100 p95=100 p99=200 worst=8300
+find: ns p50=100 p95=200 p99=200 worst=1600
+select: ns p50=6400 p95=12400 p99=14700 worst=57700
+write 100: ns p50=401200 p95=688900 p99=793100 worst=1148800
+1000 rows, 1046029 bytes, skew false, load 12.5676ms, index bytes 141600
+labels: ns p50=100 p95=100 p99=100 worst=600
+find: ns p50=100 p95=100 p99=100 worst=1300
+select: ns p50=6200 p95=13700 p99=22900 worst=175500
+write 100: ns p50=395400 p95=703100 p99=1042400 worst=1311600
+1000 rows, 1046029 bytes, skew false, load 11.9146ms, index bytes 141600
+labels: ns p50=100 p95=100 p99=200 worst=28300
+find: ns p50=100 p95=200 p99=200 worst=20400
+select: ns p50=6500 p95=13400 p99=28500 worst=283000
+write 100: ns p50=404700 p95=664500 p99=812000 worst=1075100
+1000 rows, 1045604 bytes, skew true, load 8.3594ms, index bytes 145184
+labels: ns p50=100 p95=100 p99=200 worst=9400
+find: ns p50=100 p95=100 p99=200 worst=1600
+select: ns p50=5000 p95=9700 p99=11400 worst=270800
+write 100: ns p50=398700 p95=660700 p99=788400 worst=953100
+1000 rows, 1045604 bytes, skew true, load 12.7054ms, index bytes 145184
+labels: ns p50=100 p95=100 p99=200 worst=6500
+find: ns p50=100 p95=200 p99=200 worst=1300
+select: ns p50=4900 p95=9800 p99=12900 worst=196000
+write 100: ns p50=362800 p95=686600 p99=831400 worst=956500
+1000 rows, 1045604 bytes, skew true, load 7.839ms, index bytes 145184
+labels: ns p50=100 p95=100 p99=200 worst=600
+find: ns p50=100 p95=100 p99=100 worst=2400
+select: ns p50=4900 p95=9700 p99=13200 worst=111000
+write 100: ns p50=425800 p95=723000 p99=988500 worst=1354000
+1000 rows, 1045604 bytes, skew true, load 13.8289ms, index bytes 145184
+labels: ns p50=100 p95=100 p99=200 worst=12200
+find: ns p50=100 p95=200 p99=200 worst=12100
+select: ns p50=8300 p95=10100 p99=14700 worst=400100
+write 100: ns p50=527600 p95=734600 p99=908800 worst=969800
+1000 rows, 1045604 bytes, skew true, load 7.4589ms, index bytes 145184
+labels: ns p50=100 p95=100 p99=200 worst=400
+find: ns p50=100 p95=200 p99=200 worst=2200
+select: ns p50=7500 p95=9500 p99=11700 worst=230600
+write 100: ns p50=395600 p95=714100 p99=913700 worst=1078100
+100000 rows, 108000229 bytes, skew false, load 1.0542977s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=800
+find: ns p50=100 p95=200 p99=200 worst=9000
+select: ns p50=5700 p95=10700 p99=18100 worst=267400
+write 100: ns p50=585600 p95=713800 p99=947000 worst=1243200
+100000 rows, 108000229 bytes, skew false, load 1.18225s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=15700
+find: ns p50=100 p95=200 p99=200 worst=6300
+select: ns p50=14100 p95=19400 p99=42200 worst=831900
+write 100: ns p50=484700 p95=801900 p99=1193800 worst=2923800
+100000 rows, 108000229 bytes, skew false, load 1.1740276s, index bytes 14160000
+labels: ns p50=100 p95=100 p99=100 worst=700
+find: ns p50=100 p95=100 p99=100 worst=6000
+select: ns p50=7900 p95=15200 p99=19200 worst=310700
+write 100: ns p50=532000 p95=752800 p99=1048900 worst=1490400
+100000 rows, 108000229 bytes, skew false, load 1.256233s, index bytes 14160000
+labels: ns p50=100 p95=100 p99=200 worst=700
+find: ns p50=100 p95=100 p99=100 worst=3500
+select: ns p50=8100 p95=15500 p99=21700 worst=270200
+write 100: ns p50=574600 p95=806500 p99=1031400 worst=1111300
+100000 rows, 108000229 bytes, skew false, load 1.0487267s, index bytes 14160000
+labels: ns p50=100 p95=200 p99=200 worst=2800
+find: ns p50=100 p95=100 p99=200 worst=18600
+select: ns p50=5800 p95=11900 p99=19100 worst=305500
+write 100: ns p50=430300 p95=774500 p99=968200 worst=1280800
+100000 rows, 107855814 bytes, skew true, load 1.0944645s, index bytes 14421632
+labels: ns p50=100 p95=100 p99=100 worst=15900
+find: ns p50=100 p95=100 p99=100 worst=5500
+select: ns p50=4900 p95=9600 p99=11700 worst=66500
+write 100: ns p50=431100 p95=734700 p99=826700 worst=990100
+100000 rows, 107855814 bytes, skew true, load 1.0621485s, index bytes 14421632
+labels: ns p50=100 p95=100 p99=100 worst=2000
+find: ns p50=100 p95=100 p99=100 worst=3400
+select: ns p50=8700 p95=10700 p99=13700 worst=111100
+write 100: ns p50=430000 p95=711800 p99=784200 worst=1281700
+100000 rows, 107855814 bytes, skew true, load 1.1504002s, index bytes 14421632
+labels: ns p50=100 p95=200 p99=400 worst=7800
+find: ns p50=100 p95=300 p99=300 worst=16200
+select: ns p50=8800 p95=11700 p99=19100 worst=132800
+write 100: ns p50=661800 p95=1097600 p99=1489600 worst=1791800
+100000 rows, 107855814 bytes, skew true, load 1.3091161s, index bytes 14421632
+labels: ns p50=100 p95=100 p99=100 worst=800
+find: ns p50=100 p95=200 p99=200 worst=165500
+select: ns p50=12000 p95=16600 p99=26100 worst=242500
+write 100: ns p50=505900 p95=798200 p99=1053800 worst=1888800
+100000 rows, 107855814 bytes, skew true, load 1.023789s, index bytes 14421632
+labels: ns p50=100 p95=200 p99=200 worst=9800
+find: ns p50=100 p95=100 p99=200 worst=2700
+select: ns p50=5000 p95=9500 p99=11700 worst=49900
+write 100: ns p50=402700 p95=686300 p99=804700 worst=1197600
+1000000 rows, 1095711429 bytes, skew false, load 13.3419959s, index bytes 140400000
+labels: ns p50=200 p95=200 p99=200 worst=600
+find: ns p50=100 p95=200 p99=200 worst=3700
+select: ns p50=9500 p95=11500 p99=15900 worst=701700
+write 100: ns p50=663200 p95=1109600 p99=1706800 worst=2257900
+1000000 rows, 1095711429 bytes, skew false, load 11.5947915s, index bytes 140400000
+labels: ns p50=200 p95=200 p99=200 worst=7500
+find: ns p50=100 p95=200 p99=200 worst=9100
+select: ns p50=9300 p95=10700 p99=12600 worst=65400
+write 100: ns p50=479300 p95=753600 p99=967500 worst=1311200
+1000000 rows, 1095711429 bytes, skew false, load 11.1823884s, index bytes 140400000
+labels: ns p50=100 p95=100 p99=100 worst=200
+find: ns p50=100 p95=100 p99=100 worst=3300
+select: ns p50=5700 p95=6200 p99=10900 worst=60300
+write 100: ns p50=470800 p95=748300 p99=911200 worst=1085800
+1000000 rows, 1095711429 bytes, skew false, load 12.9545885s, index bytes 140400000
+labels: ns p50=100 p95=100 p99=200 worst=800
+find: ns p50=100 p95=100 p99=100 worst=11200
+select: ns p50=9900 p95=12000 p99=14800 worst=85000
+write 100: ns p50=887200 p95=1667400 p99=2262800 worst=2422600
+1000000 rows, 1095711429 bytes, skew false, load 17.1979472s, index bytes 140400000
+labels: ns p50=200 p95=200 p99=200 worst=21400
+find: ns p50=100 p95=200 p99=200 worst=3434400
+select: ns p50=11600 p95=13100 p99=59800 worst=2027200
+write 100: ns p50=2476000 p95=5071600 p99=7743900 worst=27254400
+1000000 rows, 1093822634 bytes, skew true, load 15.5780515s, index bytes 142496128
+labels: ns p50=100 p95=200 p99=200 worst=23000
+find: ns p50=100 p95=200 p99=200 worst=6500
+select: ns p50=13500 p95=18600 p99=38100 worst=263200
+write 100: ns p50=1353800 p95=2145600 p99=2789900 worst=3378500
+1000000 rows, 1093822634 bytes, skew true, load 16.2181624s, index bytes 142496128
+labels: ns p50=200 p95=200 p99=300 worst=22800
+find: ns p50=100 p95=200 p99=300 worst=21700
+select: ns p50=12900 p95=20000 p99=34200 worst=266400
+write 100: ns p50=1057300 p95=2456000 p99=3511900 worst=4628100
+1000000 rows, 1093822634 bytes, skew true, load 15.333791s, index bytes 142496128
+labels: ns p50=100 p95=200 p99=200 worst=19600
+find: ns p50=100 p95=200 p99=200 worst=37500
+select: ns p50=10100 p95=11900 p99=22400 worst=231000
+write 100: ns p50=1300800 p95=2310900 p99=3527300 worst=7091900
+1000000 rows, 1093822634 bytes, skew true, load 15.4628402s, index bytes 142496128
+labels: ns p50=100 p95=200 p99=200 worst=21900
+find: ns p50=100 p95=200 p99=200 worst=47100
+select: ns p50=10900 p95=13400 p99=35800 worst=462700
+write 100: ns p50=2391100 p95=3547500 p99=5848800 worst=11731600
+1000000 rows, 1093822634 bytes, skew true, load 16.8901391s, index bytes 142496128
+labels: ns p50=200 p95=200 p99=200 worst=12300
+find: ns p50=100 p95=200 p99=200 worst=6500
+select: ns p50=8900 p95=12200 p99=15100 worst=73400
+write 100: ns p50=740500 p95=1024400 p99=1262300 worst=1583500

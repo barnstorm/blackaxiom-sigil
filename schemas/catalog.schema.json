@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SIGIL portable catalog v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "blackaxiom.sigil"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instance_id",
+          "namespace",
+          "local_id",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "instance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "local_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "instance_id",
+              "namespace",
+              "local_id"
+            ],
+            "additionalProperties": false
+          },
+          "symbol": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "scope",
+          "reference",
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "private_scopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "format",
+          "format_version",
+          "package_id",
+          "version",
+          "symbols",
+          "hash"
+        ],
+        "properties": {
+          "format": {
+            "const": "blackaxiom.symbols"
+          },
+          "format_version": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "format",
+    "format_version",
+    "package_id",
+    "version",
+    "marks",
+    "references",
+    "associations"
+  ],
+  "additionalProperties": false
+}

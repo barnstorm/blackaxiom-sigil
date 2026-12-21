@@ -1,0 +1,180 @@
+{
+  "format": "blackaxiom.sigil",
+  "format_version": 1,
+  "package_id": "coast:pack",
+  "version": "1",
+  "marks": [
+    "coast:net_repair",
+    "coast:oak",
+    "coast:waterfront"
+  ],
+  "private_scopes": [
+    "inland:scene"
+  ],
+  "references": [
+    {
+      "instance_id": "art",
+      "namespace": "asset",
+      "local_id": "bench7",
+      "scope": "coast:assets"
+    },
+    {
+      "instance_id": "art",
+      "namespace": "composition",
+      "local_id": "shed2",
+      "scope": "coast:assets"
+    },
+    {
+      "instance_id": "audio",
+      "namespace": "clip",
+      "local_id": "loop3",
+      "scope": "coast:audio"
+    },
+    {
+      "instance_id": "port",
+      "namespace": "region",
+      "local_id": "quay",
+      "scope": "coast:scene"
+    },
+    {
+      "instance_id": "port",
+      "namespace": "placement",
+      "local_id": "p1",
+      "scope": "coast:scene"
+    },
+    {
+      "instance_id": "port",
+      "namespace": "placement",
+      "local_id": "p2",
+      "scope": "coast:scene"
+    },
+    {
+      "instance_id": "inland",
+      "namespace": "placement",
+      "local_id": "p1",
+      "scope": "inland:scene"
+    }
+  ],
+  "associations": [
+    {
+      "reference": {
+        "instance_id": "art",
+        "namespace": "asset",
+        "local_id": "bench7"
+      },
+      "scope": "coast:assets",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "art",
+        "namespace": "asset",
+        "local_id": "bench7"
+      },
+      "scope": "coast:assets",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:oak"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "art",
+        "namespace": "composition",
+        "local_id": "shed2"
+      },
+      "scope": "coast:assets",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "audio",
+        "namespace": "clip",
+        "local_id": "loop3"
+      },
+      "scope": "coast:audio",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "port",
+        "namespace": "region",
+        "local_id": "quay"
+      },
+      "scope": "coast:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:waterfront"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "port",
+        "namespace": "placement",
+        "local_id": "p1"
+      },
+      "scope": "coast:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "port",
+        "namespace": "placement",
+        "local_id": "p1"
+      },
+      "scope": "coast:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:waterfront"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "port",
+        "namespace": "placement",
+        "local_id": "p2"
+      },
+      "scope": "coast:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "port",
+        "namespace": "placement",
+        "local_id": "p2"
+      },
+      "scope": "coast:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:waterfront"
+      }
+    },
+    {
+      "reference": {
+        "instance_id": "inland",
+        "namespace": "placement",
+        "local_id": "p1"
+      },
+      "scope": "inland:scene",
+      "symbol": {
+        "kind": "mark",
+        "id": "coast:net_repair"
+      }
+    }
+  ]
+}

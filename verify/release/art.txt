@@ -1,0 +1,11 @@
+Blender 5.0.1 (hash a3db93c5b259 built 2025-12-16 01:32:30)
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+initial bench7 p1 [{ "id": "coast:net_repair", "kind": "mark" }, { "id": "coast:waterfront", "kind": "mark" }]
+initial bench7 p2 [{ "id": "coast:net_repair", "kind": "mark" }]
+SIGIL_ART_OK
+Blender 5.0.1 (hash a3db93c5b259 built 2025-12-16 01:32:30)
+{"changed":1,"operation_id":"62ddb2de4fc82241bb4bd825257454bf20c26efeba7647c146eeca2b914ee720","revision":1}
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+reimport bench7 p1 [{ "id": "coast:net_repair", "kind": "mark" }, { "id": "coast:waterfront", "kind": "mark" }]
+reimport bench7 p2 [{ "id": "coast:net_repair", "kind": "mark" }]
+SIGIL_ART_OK
